@@ -1,19 +1,27 @@
 
-total_spaces = 10
+def calculate_parking(total_spaces, occupied_spaces):
 
-occupied_spaces = int(input("Enter occupied spaces: "))
+    if total_spaces <= 0:
+        raise ValueError("Total spaces must be positive")
 
-if occupied_spaces < 0 or occupied_spaces > total_spaces:
-    print("Invalid number!")
-else:
-    available_spaces = total_spaces - occupied_spaces
+    if occupied_spaces < 0 or occupied_spaces > total_spaces:
+        raise ValueError("Invalid occupied spaces")
 
-    print("\n===== SMART PARKING =====")
-    print("Total:", total_spaces)
-    print("Occupied:", occupied_spaces)
-    print("Available:", available_spaces)
+    available = total_spaces - occupied_spaces
+    occupancy = (occupied_spaces / total_spaces) * 100
 
-    if available_spaces > 0:
-        print("Parking is available!")
-    else:
-        print("Parking is full!")
+    return available, occupancy
+
+
+if __name__ == "__main__":
+
+    total = 10
+    occupied = 6
+
+    available, occupancy = calculate_parking(total, occupied)
+
+    print("===== PARKING COUNTER =====")
+    print("Total spaces:", total)
+    print("Occupied spaces:", occupied)
+    print("Available spaces:", available)
+    print(f"Occupancy: {occupancy:.1f}%")
