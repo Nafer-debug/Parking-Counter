@@ -1,20 +1,19 @@
 
 total_spaces = 10
 
-occupied_spaces = 6
+occupied_spaces = int(input("Enter occupied spaces: "))
 
-available_spaces = total_spaces - occupied_spaces
-
-occupancy_rate = (occupied_spaces / total_spaces) * 100
-
-print("\n===== SMART PARKING =====")
-
-print(f"Total spaces: {total_spaces}")
-print(f"Occupied: {occupied_spaces}")
-print(f"Available: {available_spaces}")
-print(f"Occupancy: {occupancy_rate:.1f}%")
-
-if available_spaces > 0:
-    print("There are available parking spaces!")
+if occupied_spaces < 0 or occupied_spaces > total_spaces:
+    print("Invalid number!")
 else:
-    print("Parking is full!")
+    available_spaces = total_spaces - occupied_spaces
+
+    print("\n===== SMART PARKING =====")
+    print("Total:", total_spaces)
+    print("Occupied:", occupied_spaces)
+    print("Available:", available_spaces)
+
+    if available_spaces > 0:
+        print("Parking is available!")
+    else:
+        print("Parking is full!")
